@@ -2,6 +2,20 @@
   --md-admonition-icon--recommend: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v2a7 7 0 0 0 14 0V9a7 7 0 0 0-7-7m0 2a5 5 0 0 1 5 5v2a5 5 0 0 1-10 0V9a5 5 0 0 1 5-5m-5 12h10v2H7z"/></svg>');
 }
 
+/* Material 默认把标签放在 h1 之前，这里把 h1 提到最前、标签紧随其后 */
+article.md-content__inner {
+  display: flex;
+  flex-direction: column;
+}
+
+article.md-content__inner > h1:first-of-type {
+  order: -1;
+}
+
+article.md-content__inner > nav.md-tags {
+  order: 0;
+}
+
 /* 标题下方的标签行：14pt「标签：」+ 圆角矩形标签 */
 nav.md-tags {
   display: flex;
