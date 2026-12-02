@@ -41,8 +41,18 @@ plugins:
 nav:
   - 首页: index.md
   - 计算:
-    - 计算1: 计算/一.md
-  - 标签: tags.md
+    - 一: 计算/一.md
+    - 二: 计算/二.md
+    - 三: 计算/三.md
+    - 四: 计算/四.md
+    - 五: 计算/五.md
+    - 六: 计算/六.md
+    - 七: 计算/七.md
+    - 八: 计算/八.md
+    - 九: 计算/九.md
+    - 十: 计算/十.md
+    - 十一: 计算/十一.md
+  - 标签合集: tags.md
 
 markdown_extensions:
   - admonition
