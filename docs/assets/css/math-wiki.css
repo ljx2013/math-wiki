@@ -1,0 +1,76 @@
+:root {
+  --md-admonition-icon--recommend: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v2a7 7 0 0 0 14 0V9a7 7 0 0 0-7-7m0 2a5 5 0 0 1 5 5v2a5 5 0 0 1-10 0V9a5 5 0 0 1 5-5m-5 12h10v2H7z"/></svg>');
+}
+
+/* 标题下方的标签行：14pt「标签：」+ 圆角矩形标签 */
+nav.md-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.4rem 0 1.4rem;
+  padding: 0;
+  font-size: 14pt;
+}
+
+nav.md-tags::before {
+  content: "标签：";
+  color: var(--md-default-fg-color--light);
+}
+
+nav.md-tags a.md-tag,
+nav.md-tags span.md-tag {
+  display: inline-block;
+  padding: 0.1em 0.7em;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 999px;
+  font-size: 14pt;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+nav.md-tags a.md-tag:hover {
+  background-color: var(--md-accent-fg-color--transparent);
+  border-color: var(--md-accent-fg-color);
+}
+
+/* 右下角「推荐题目」卡片 */
+.md-typeset .admonition.recommend {
+  position: fixed;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 6;
+  width: min(280px, calc(100vw - 2.4rem));
+  max-height: 45vh;
+  overflow: auto;
+  margin: 0;
+  font-size: 0.82rem;
+  border-color: var(--md-primary-fg-color);
+  background-color: var(--md-default-bg-color);
+}
+
+.md-typeset .admonition.recommend > .admonition-title {
+  background-color: var(--md-primary-fg-color--lightest);
+  color: var(--md-primary-fg-color--dark);
+}
+
+.md-typeset .admonition.recommend > .admonition-title::before {
+  background-color: var(--md-primary-fg-color);
+  -webkit-mask-image: var(--md-admonition-icon--recommend);
+  mask-image: var(--md-admonition-icon--recommend);
+}
+
+.md-typeset .admonition.recommend ul {
+  margin: 0;
+  padding-left: 1.2em;
+}
+
+@media screen and (max-width: 60em) {
+  .md-typeset .admonition.recommend {
+    right: 0.6rem;
+    bottom: 0.6rem;
+    width: min(220px, calc(100vw - 1.2rem));
+    font-size: 0.76rem;
+  }
+}

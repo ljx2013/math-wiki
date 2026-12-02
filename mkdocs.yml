@@ -34,10 +34,15 @@ theme:
     - header.autohide
     # 不再使用 content.mathjax
 
+plugins:
+  - search
+  - tags
+
 nav:
   - 首页: index.md
   - 计算:
-    - 计算1: 计算/计算1.md
+    - 计算1: 计算/一.md
+  - 标签: tags.md
 
 markdown_extensions:
   - admonition
@@ -60,3 +65,6 @@ extra_javascript:
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   # 顶栏「下载本页 PDF」按钮
   - assets/js/pdf-download.js
+
+extra_css:
+  - assets/css/math-wiki.css
